@@ -1,0 +1,436 @@
+:root {
+    --bg-dark: #121212;
+    --card-dark: #1e1e1e;
+    --accent: #bb86fc;
+    --text-main: #e0e0e0;
+    --reader-width: 40%;
+    --reader-text: #ffffff;
+    --reader-bg: #242738;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.hidden { display: none !important; }
+#shelf { margin-top: 20px; border-top: 1px solid #333; }
+.book-item { padding: 10px; border-bottom: 1px solid #444; }
+
+.folder-card {
+    background-color: #2c314a !important;
+    border: 2px dashed #4a5178;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.folder-icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.back-card {
+    background-color: #1a1d2e !important;
+    opacity: 0.8;
+}
+
+/* Shelf Layout */
+.shelf-header {
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.path-indicator {
+    font-size: 1.2rem;
+    color: #e0e0e0;
+    font-weight: 500;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.book-card {
+    aspect-ratio: 1;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.delete-folder-card {
+    background-color: #442b2b !important;
+    border: 2px dashed #ff4444 !important;
+    color: #ff4444;
+}
+
+.delete-folder-card:hover {
+    background-color: #5a3535 !important;
+    cursor: pointer;
+}
+
+.delete-folder-card .add-icon {
+    color: #ff4444;
+}
+
+.folder-card .book-title[contenteditable="true"] {
+    padding: 2px 5px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    cursor: text;
+}
+
+.folder-card .book-title[contenteditable="true"]:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.folder-card .book-title[contenteditable="true"]:focus {
+    background: #3a3f5a;
+    outline: 2px solid #626bad;
+}
+
+.book-title[contenteditable="true"]:focus {
+    outline: 2px solid var(--accent-color, #007bff);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.trash-zone {
+    padding: 8px 15px;
+    background: #ff4444;
+    color: white;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    border: none;
+}
+
+.trash-zone.drag-over {
+    background: #cc0000;
+    color: white;
+    transform: scale(1.05);
+}
+
+.add-folder-card {
+    background-color: #3d4465 !important;
+    border: 2px dashed #626bad !important;
+}
+
+.add-folder-card:hover {
+    background-color: #4a527a !important;
+}
+
+.book-card:hover {
+    border-color: #666;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+.book-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-author {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.book-actions {
+    margin-top: auto;
+}
+
+.read-btn {
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--accent);
+    color: black;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.read-btn:hover {
+    background: #bb86fc;
+    opacity: 0.9;
+}
+
+/* Add Book Card */
+.add-book-card {
+    background: #2a2a2a;
+    border: 2px dashed #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-book-card:hover {
+    border-color: var(--accent);
+    background: #333;
+}
+
+.add-book-content {
+    text-align: center;
+    color: #aaa;
+}
+
+.add-icon {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 8px;
+    color: #777;
+}
+
+.add-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.add-book-card:hover .add-icon {
+    color: var(--accent);
+}
+
+.add-book-card:hover .add-text {
+    color: #e0e0e0;
+}
+
+/* Global Top Bar */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 60px;
+    background: #000;
+    border-bottom: 1px solid #333;
+}
+
+.nav-right { display: flex; align-items: center; gap: 15px; }
+
+/* The Reader Styling */
+#reader-view {
+    height: calc(100vh - 60px); /* Fill screen minus top bar */
+    width: 100%;
+    display: flex;
+    justify-content: center; /* This centers horizontally */
+    background-color: #0a0a0a; /* Deep dark background */
+    overflow: hidden; /* Prevent the stage itself from scrolling */
+    position: relative; /* For absolute positioning of floating button */
+}
+
+.floating-back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.floating-back-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: #666;
+}
+
+/* The Phone Strip */
+#epub-container {
+    width: var(--reader-width);
+    height: 100%;
+    background: var(--reader-bg); /* White paper color */
+    
+    
+    /* Centering logic within the strip */
+    display: flex;
+    flex-direction: column;
+    
+    /* Scroll logic */
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+    /* Aesthetics */
+    border-left: 1px solid #333;
+    border-right: 1px solid #333;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+}
+
+#epub-viewer {
+    width: 100%;
+    /* Ensure the viewer doesn't collapse */
+    flex-grow: 1; 
+}
+
+/* The Button at the very bottom of the scroll */
+#btnNext {
+    width: 40%;
+    margin: 10px auto; /* Centers the button and adds space at the end */
+    padding: 15px;
+    background: var(--accent);
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal {
+    /* 1. Take it out of the normal flow */
+    position: fixed;
+    
+    /* 2. Span the whole screen */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    
+    /* 3. Darken the background */
+    background: rgba(0, 0, 0, 0.8);
+    
+    /* 4. Center the content box */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* 5. Force it to the very top layer */
+    z-index: 9999; 
+}
+
+.modal.hidden {
+    display: none;
+}
+
+/* The actual box inside the overlay */
+.modal-content {
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #444;
+    width: 350px;
+    /* Ensure clicks inside the box don't close it if you have that logic */
+    position: relative; 
+}
+
+.settings-group { margin-bottom: 20px; }
+.settings-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: #aaa; }
+
+.theme-presets { display: flex; gap: 10px; }
+.preset {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #444;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.preset.white { background: #ffffff; color: #000; }
+.preset.sepia { background: #f4ecd8; color: #5b4636; }
+.preset.dark { background: #1a1a1a; color: #eee; }
+
+.color-row { display: flex; justify-content: space-between; }
+.color-row input { background: none; border: none; cursor: pointer; width: 40px; height: 40px; }
+
+.color-settings {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.color-setting {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.color-setting label {
+    font-size: 0.9rem;
+    color: #aaa;
+    min-width: 80px;
+    text-align: left;
+}
+
+.color-setting input[type="color"] {
+    width: 30px;
+    height: 30px;
+    border: none;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.close-btn { background: none; color: #666; font-size: 1.2rem; border: none; cursor: pointer; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+
+.settings-footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.logout-btn {
+    background: #ff4444 !important;
+    color: white !important;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+.logout-btn:hover {
+    background: #cc0000 !important;
+}
+
+/* Form Elements */
+input[type="text"], input[type="password"] {
+    background: #2c2c2c;
+    border: 1px solid #444;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+button {
+    background: var(--accent);
+    color: black;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}

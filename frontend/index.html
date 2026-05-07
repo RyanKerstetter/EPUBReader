@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Book Shelf</title>
+    <link rel="stylesheet" href="src/styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <nav class="top-bar">
+        <div class="brand">📖 RyanShelf</div>
+        <div class="nav-right">
+            <span id="display-username">Guest</span>
+            <button id="btnSettings" type="button">⚙️ Settings</button>
+            <button id="btnLogoutGlobal" class="hidden" type="button">Logout</button>
+        </div>
+    </nav>
+
+    <input type="file" id="fileInput" accept=".epub" style="display: none;" />
+
+    <div id="auth-view">
+        <h2>Login / Register</h2>
+        <form id="auth-form">
+            <input type="text" id="loginUser" placeholder="Username"><br>
+            <input type="password" id="loginPass" placeholder="Password"><br>
+            <button id="btnLogin" type="button">Login</button>
+            <button id="btnRegister" type="button">Register</button>
+        </form>
+        <div id="googleSignInButton" class="google-signin"></div>
+        <hr>
+        <pre id="output"></pre>
+    </div>
+    <main>
+        <div id="shelf-view" class="hidden">
+            <div class="shelf-header">
+                <div class="path-indicator">📁 My Shelf</div>
+                <button id="trash-zone" class="trash-zone" type="button">🗑️ Drop to Delete</button>
+            </div>
+            <div class="book-grid" id="book-list">
+                <!-- Books and add button will be rendered here -->
+            </div>
+        </div>
+
+        <div id="reader-view" class="hidden">
+            <button id="btnBackToShelf" class="floating-back-btn">← Back to Shelf</button>
+            <div id="epub-container">
+                <div id="epub-viewer"></div>
+                <button id="btnNext" type="button">Next Chapter →</button>
+            </div>
+        </div>
+
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Reader Settings</h3>
+                    <button id="close-settings" class="close-btn" type="button">✕</button>
+                </div>
+
+                <form id="settings-form">
+                    <div class="settings-group">
+                    <div class="color-settings">
+                        <div class="color-setting">
+                            <label>Text Color:</label>
+                            <input type="color" id="text-picker" value="#ffffff">
+                        </div>
+                        <div class="color-setting">
+                            <label>Background:</label>
+                            <input type="color" id="bg-picker" value="#242738">
+                        </div>
+                        <div class="color-setting">
+                            <label>Reader BG:</label>
+                            <input type="color" id="reader-bg-picker" value="#0a0a0a">
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <label>Panel Width: <span id="width-val">450px</span></label>
+                        <input type="range" id="width-slider" min="300" max="1000" value="450">
+                    </div>
+
+                    <div class="settings-group">
+                        <label>Font Size: <span id="font-size-val">16px</span></label>
+                        <input type="range" id="font-size-slider" min="12" max="24" value="16">
+                    </div>
+
+                    <div class="settings-group">
+                        <label>Line Height: <span id="line-height-val">1.5</span></label>
+                        <input type="range" id="line-height-slider" min="1.2" max="2.0" step="0.1" value="1.5">
+                    </div>
+
+                    <div class="settings-group">
+                        <label>Paragraph Spacing: <span id="para-spacing-val">1em</span></label>
+                        <input type="range" id="para-spacing-slider" min="0.5" max="3.0" step="0.1" value="1.0">
+                    </div>
+                </form>
+
+                <div class="settings-footer">
+                    <button id="btnLogoutSettings" class="logout-btn" type="button">Logout</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.5/jszip.min.js"></script>
+    <script src="https://unpkg.com/epubjs@0.3.88/dist/epub.js"></script>
+    <script type="module" src="dist/main.js"></script>
+</body>
+</html>
